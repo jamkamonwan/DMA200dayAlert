@@ -1,5 +1,5 @@
 {
-  "VOO": "BELOW",
+  "VOO": "NEAR",
   "QQQ": "BELOW",
   "USD": "BELOW",
   "TSM": "BELOW",
@@ -7,7 +7,7 @@
   "ORCL": "BELOW",
   "AEHR": "BELOW",
   "PLTR": "ABOVE",
-  "AMZN": "NEAR",
+  "AMZN": "ABOVE",
   "SOFI": "BELOW",
   "AAPL": "ABOVE",
   "GOOGL": "BELOW",
