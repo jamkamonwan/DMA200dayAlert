@@ -149,7 +149,6 @@ def main():
     save_state(new_state)
 
     bkk_now = datetime.now(timezone(timedelta(hours=7)))
-    is_saturday = (bkk_now.weekday() == 5)
 
     if core_alerts or sat_alerts:
         lines = [f"<b>200-MA Portfolio Alert</b> ({bkk_now.strftime('%d/%m/%Y')})\n"]
@@ -161,13 +160,11 @@ def main():
             lines.append("<b>2. หุ้นรายตัว (Satellite — จังหวะขายทำเงิน):</b>")
             lines.extend(sat_alerts)
         send_telegram("\n".join(lines))
-    elif is_saturday:
-        send_telegram(
-            f"<b>200-MA Weekly Check ({bkk_now.strftime('%d/%m/%Y')})</b>\n"
-            "ระบบทำงานปกติ สัปดาห์นี้ไม่มีหุ้นหรือ ETF ตัวไหนเปลี่ยนสถานะเทียบกับเส้น 200 วันครับ"
-        )
     else:
-        print("No state changes today. Staying silent.")
+        send_telegram(
+            f"<b>200-MA Daily Check ({bkk_now.strftime('%d/%m/%Y')})</b>\n"
+            "ระบบทำงานปกติ วันนี้ไม่มีหุ้นหรือ ETF ตัวไหนเปลี่ยนสถานะเทียบกับเส้น 200 วันครับ"
+        )
 
 
 if __name__ == "__main__":
