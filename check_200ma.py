@@ -119,10 +119,12 @@ def main():
 
     core_alerts = []
     sat_alerts = []
+    failed = []
 
     for asset, cfg in CORE_ASSETS.items():
         info = analyze_ticker(cfg["signal_ticker"])
         if not info:
+            failed.append(asset)
             continue
         prev_zone = old_state.get(asset)
         curr_zone = info["zone"]
@@ -136,6 +138,7 @@ def main():
     for ticker in SATELLITE_ASSETS:
         info = analyze_ticker(ticker)
         if not info:
+            failed.append(ticker)
             continue
         prev_zone = old_state.get(ticker)
         curr_zone = info["zone"]
@@ -149,6 +152,8 @@ def main():
     save_state(new_state)
 
     bkk_now = datetime.now(timezone(timedelta(hours=7)))
+    failed_note = f"\n\n⚠️ ดึงข้อมูลไม่ได้: {', '.join(failed)}" if failed else ""
+    status = "ดึงข้อมูลได้ไม่ครบ ตัวที่เช็กได้" if failed else "ระบบทำงานปกติ วันนี้"
 
     if core_alerts or sat_alerts:
         lines = [f"<b>200-MA Portfolio Alert</b> ({bkk_now.strftime('%d/%m/%Y')})\n"]
@@ -159,11 +164,11 @@ def main():
         if sat_alerts:
             lines.append("<b>2. หุ้นรายตัว (Satellite — จังหวะขายทำเงิน):</b>")
             lines.extend(sat_alerts)
-        send_telegram("\n".join(lines))
+        send_telegram("\n".join(lines) + failed_note)
     else:
         send_telegram(
             f"<b>200-MA Daily Check ({bkk_now.strftime('%d/%m/%Y')})</b>\n"
-            "ระบบทำงานปกติ วันนี้ไม่มีหุ้นหรือ ETF ตัวไหนเปลี่ยนสถานะเทียบกับเส้น 200 วันครับ"
+            f"{status}ไม่มีหุ้นหรือ ETF ตัวไหนเปลี่ยนสถานะเทียบกับเส้น 200 วันครับ{failed_note}"
         )
 
 
