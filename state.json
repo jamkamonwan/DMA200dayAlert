@@ -10,5 +10,6 @@
   "SOFI": "BELOW",
   "AAPL": "ABOVE",
   "GOOGL": "BELOW",
-  "PANW": "ABOVE"
+  "PANW": "ABOVE",
+  "VOO": "NEAR"
 }
