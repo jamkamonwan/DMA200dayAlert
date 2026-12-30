@@ -165,9 +165,9 @@ def main():
             lines.append("<b>2. หุ้นรายตัว (Satellite — จังหวะขายทำเงิน):</b>")
             lines.extend(sat_alerts)
         send_telegram("\n".join(lines) + failed_note)
-    else:
+    elif bkk_now.weekday() == 2:  # วันพุธ (เวลาไทย): ส่งข้อความเช็กว่าระบบยังทำงาน
         send_telegram(
-            f"<b>200-MA Daily Check ({bkk_now.strftime('%d/%m/%Y')})</b>\n"
+            f"<b>200-MA Weekly Check ({bkk_now.strftime('%d/%m/%Y')})</b>\n"
             f"{status}ไม่มีหุ้นหรือ ETF ตัวไหนเปลี่ยนสถานะเทียบกับเส้น 200 วันครับ{failed_note}"
         )
 
